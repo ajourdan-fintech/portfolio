@@ -3,7 +3,7 @@
 **Finance and Financial Planning student · Future Financial Analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-<img width="2172" height="1448" alt="9551B8D0-8315-4C55-A469-389BD708D49D_1_102_a" src="https://github.com/user-attachments/assets/ceec9247-0071-476c-9aef-1f26b6e97b7b" />
+<img width="200" alt="9551B8D0-8315-4C55-A469-389BD708D49D_1_102_a" src="https://github.com/user-attachments/assets/ceec9247-0071-476c-9aef-1f26b6e97b7b" />
 
 ## About me
 
