@@ -10,17 +10,7 @@
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 I am a senior Finance Student at the University of Delaware, originally from Baltimore, Maryland. I am pursuing my career at Point to Point Wealth Planning as an associate financial advisor after graduation.
 
-## My skills
 
-<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
-
-| Skill | My level (1–5) |
-| --- | --- |
-| Excel | 4 |
-| Python | 3 |
-| Data visualization | 2 |
-| Machine learning | 1 |
-| Presenting to a team | 4 |
 
 ## My projects
 
