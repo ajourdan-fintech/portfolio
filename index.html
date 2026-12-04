@@ -1,0 +1,339 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amber Jourdan — Finance and Financial Planning student at the University of Delaware.">
+  <title>Amber Jourdan | Portfolio</title>
+  <style>
+    :root {
+      --ink: #1d2d36;
+      --muted: #61727a;
+      --paper: #f6f8f7;
+      --white: #ffffff;
+      --accent: #3e716d;
+      --accent-dark: #28534f;
+      --line: #dfe7e4;
+      --soft: #eaf1ef;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-weight: 750; letter-spacing: .04em; font-size: .9rem; }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: .82rem;
+      font-weight: 600; transition: color .2s;
+    }
+    nav a:hover, .text-link:hover { color: var(--accent); }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr .65fr; gap: 64px;
+      align-items: center; padding: 82px 0 88px;
+    }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .16em;
+      font-size: .72rem; font-weight: 750; margin: 0 0 18px;
+    }
+    h1 {
+      font: 500 clamp(3.2rem, 8vw, 5.8rem)/.98 var(--serif);
+      letter-spacing: -.055em; margin: 0 0 22px;
+    }
+    .hero-line { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 590px; margin: 0; }
+    .hero-meta { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: var(--muted); font-size: .9rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .portrait-frame {
+      width: min(100%, 300px); aspect-ratio: 4 / 5; justify-self: end;
+      background: var(--soft); border-radius: 150px 150px 18px 18px;
+      overflow: hidden; border: 1px solid var(--line);
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 35px; margin-bottom: 36px; }
+    .section-kicker { color: var(--accent); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 750; margin: 7px 0 0; }
+    h2 { font: 500 clamp(2rem, 4vw, 2.8rem)/1.1 var(--serif); letter-spacing: -.035em; margin: 0; }
+    .about-copy { max-width: 700px; color: var(--muted); font-size: 1.08rem; margin: 0; }
+    .timeline { display: grid; gap: 0; }
+    .entry {
+      display: grid; grid-template-columns: 220px 1fr; gap: 35px;
+      padding: 25px 0; border-top: 1px solid var(--line);
+    }
+    .entry:first-child { border-top: 0; padding-top: 0; }
+    .date { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .date strong { display: block; color: var(--ink); font-size: .9rem; font-weight: 650; }
+    .entry h3 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+    .org { color: var(--accent); font-size: .9rem; margin: 3px 0 10px; font-weight: 600; }
+    .entry ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .92rem; }
+    .entry li { padding: 2px 0; }
+    .education-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 28px 30px; display: grid; grid-template-columns: 1fr auto; gap: 20px;
+    }
+    .education-card h3 { margin: 0; font-size: 1.15rem; }
+    .education-card p { margin: 5px 0 0; color: var(--muted); }
+    .education-date { color: var(--accent); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+    .education-details { margin-top: 18px !important; font-size: .9rem; }
+    .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .skill-group h3 { font-size: .9rem; margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      border: 1px solid #d3dfdb; background: var(--white); color: #42565b;
+      padding: 8px 13px; border-radius: 999px; font-size: .83rem;
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 25px; text-decoration: none; display: flex; justify-content: space-between;
+      align-items: center; min-height: 125px; transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: #a9c2bb; box-shadow: 0 12px 28px rgba(29,45,54,.06); }
+    .project-card span { color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 7px; }
+    .project-card strong { font: 500 1.45rem var(--serif); }
+    .arrow { color: var(--accent); font-size: 1.35rem; }
+    .contact {
+      background: #eaf1ef; border: 1px solid var(--line); border-radius: 18px;
+      padding: 34px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .contact p { margin: 8px 0 0; color: var(--muted); }
+    .text-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid #9bb8b0; padding-bottom: 3px; }
+    footer { padding: 28px 0 36px; color: #819096; font-size: .78rem; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { align-items: flex-start; gap: 18px; flex-direction: column; }
+      nav { gap: 15px; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 60px 0 65px; }
+      .portrait-frame { justify-self: start; width: min(68%, 245px); }
+      section { padding: 55px 0; }
+      .section-head, .entry { grid-template-columns: 1fr; gap: 12px; }
+      .section-head { margin-bottom: 26px; }
+      .entry { gap: 8px; }
+      .education-card { grid-template-columns: 1fr; gap: 8px; padding: 23px; }
+      .education-date { grid-row: 1; }
+      .skill-groups, .project-grid { grid-template-columns: 1fr; gap: 24px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Amber Jourdan home">AJ.</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero" id="home">
+        <div>
+          <p class="eyebrow">Portfolio · University of Delaware</p>
+          <h1>Amber<br>Jourdan</h1>
+          <p class="hero-line">Finance and Financial Planning student exploring the intersection of data, technology, and business decision-making.</p>
+          <div class="hero-meta"><span class="dot"></span> B.S. candidate · May 2027</div>
+        </div>
+        <div class="portrait-frame">
+          <img src="https://github.com/user-attachments/assets/ceec9247-0071-476c-9aef-1f26b6e97b7b" alt="Amber Jourdan">
+        </div>
+      </div>
+
+      <section id="about">
+        <div class="section-head">
+          <p class="section-kicker">01 / About me</p>
+          <h2>Curious by nature.<br>Analytical by approach.</h2>
+        </div>
+        <p class="about-copy">I am a University of Delaware student pursuing a degree in Finance and Financial Planning &amp; Wealth Management, with a minor in FinTech. Through experience in finance, accounting, wealth planning, and operations, I have developed an interest in using research, data, and analytical tools to support informed business decisions.</p>
+      </section>
+
+      <section id="experience">
+        <div class="section-head">
+          <p class="section-kicker">02 / Experience</p>
+          <h2>Where I’ve contributed.</h2>
+        </div>
+        <div class="timeline">
+          <article class="entry">
+            <div class="date"><strong>January 2026 – Present</strong>Newark, DE</div>
+            <div><h3>Wealth Management Intern</h3><p class="org">Point to Point Wealth Planning</p><ul>
+              <li>Assist financial advisors with portfolio analysis and asset allocation modeling for high-net-worth clients.</li>
+              <li>Participate in client meetings and prepare summary reports outlining financial strategies.</li>
+              <li>Conduct market and security research to support portfolio construction.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>August 2025 – Present</strong>Newark, DE</div>
+            <div><h3>Teaching Assistant – Operations Management</h3><p class="org">University of Delaware</p><ul>
+              <li>Support grading, lesson preparation, and tutoring for 200+ students in a core business course.</li>
+              <li>Host weekly office hours and lead select class sessions, lectures, and discussions.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>March 2025 – Present</strong>Philadelphia, PA · Hybrid</div>
+            <div><h3>Fellow</h3><p class="org">FinServ Foundation</p><ul>
+              <li>Selected among the top 3% of applicants nationwide for a six-month finance mentorship program.</li>
+              <li>Gain insights into investment research, client relationship management, and capital markets.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>September 2025 – December 2025</strong>Wilmington, DE</div>
+            <div><h3>Corporate Accounting/Finance Intern</h3><p class="org">The Chemours Company</p><ul>
+              <li>Assisted with quarterly variance analysis on $25M+ in department budgets, identifying trends and preparing reports.</li>
+              <li>Prepared and reconciled over $5M in general ledger accounts during month-end close.</li>
+              <li>Streamlined invoice tracking and expense reporting to improve visibility into company expenditures.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>January 2025 – December 2025</strong>New York City, NY · Hybrid</div>
+            <div><h3>Promotor</h3><p class="org">Official MoneyChick</p><ul>
+              <li>Presented strategic insights on Gen Z financial practices to the Chief Marketing Officer to inform content creation.</li>
+              <li>Coordinated financial literacy events with the University of Delaware to increase brand visibility.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>April 2025</strong>Newark, DE</div>
+            <div><h3>Lean Operations Case Competitor</h3><p class="org">Precision Ops Consulting</p><ul>
+              <li>Applied Lean Operations Six Sigma strategies to analyze inefficiencies at an Amazon Fulfillment Center.</li>
+              <li>Used Excel, pivot tables, and charts to model warehouse performance data and visualize recommendations.</li>
+              <li>Presented an improvement plan to industry judges and received feedback on feasibility and impact.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>May 2025</strong>Newark, DE · Remote</div>
+            <div><h3>North Star Fellow</h3><p class="org">Vanguard</p><ul>
+              <li>Selected for a competitive fellowship focused on leadership, finance, and career development.</li>
+              <li>Explored investment banking through case studies, speaker panels, mentorship, and hands-on activities in financial modeling and valuation.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>January 2025</strong>New York City, NY · Remote</div>
+            <div><h3>Job Shadow Mentee</h3><p class="org">Capco</p><ul>
+              <li>Supported the CFO in analyzing financial forecasts and evaluating quarterly performance across $100M+ in revenue.</li>
+              <li>Observed strategy meetings and gained insight into corporate finance, budgeting, and stakeholder reporting.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>January 2022 – Present</strong>Baltimore, MD</div>
+            <div><h3>Waitress / Shift Lead</h3><p class="org">Looney’s Pub &amp; Grill</p><ul>
+              <li>Provide high-volume table service in a fast-paced environment while maintaining positive guest experiences.</li>
+              <li>Manage simultaneous orders, payments, and customer needs with accuracy and professionalism.</li>
+              <li>Build communication and multitasking skills through daily interaction with diverse clientele.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>August 2023 – Present</strong>Newark, DE</div>
+            <div><h3>VP of Outreach, UDance Committee</h3><p class="org">Women in Business / Women in Finance</p><ul>
+              <li>Participate in professional development workshops, panels, and industry events.</li>
+              <li>As a Comma Club member in UDance, work toward a goal of raising $10,000 to fight childhood cancer.</li>
+            </ul></div>
+          </article>
+          <article class="entry">
+            <div class="date"><strong>January 2025 – Present</strong>Newark, DE</div>
+            <div><h3>Member</h3><p class="org">Blue Hen Financial Planning Club</p><ul>
+              <li>Attend financial literacy workshops on investment planning, budgeting, and retirement strategies.</li>
+              <li>Connect with industry professionals and alumni through networking, panels, and mentorship opportunities.</li>
+            </ul></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="section-head">
+          <p class="section-kicker">03 / Education</p>
+          <h2>Building a strong foundation.</h2>
+        </div>
+        <div class="education-card">
+          <div>
+            <h3>University of Delaware</h3>
+            <p>Alfred Lerner College of Business &amp; Economics · Newark, DE</p>
+            <p class="education-details">Bachelor of Science in Finance<br>Major: Financial Planning &amp; Wealth Management · Minor: FinTech<br>3.9 cumulative GPA · Dean’s List, all semesters<br>Study Abroad: Athens, Greece</p>
+          </div>
+          <div class="education-date">May 2027</div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head">
+          <p class="section-kicker">04 / Skills</p>
+          <h2>Tools &amp; areas of focus.</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Finance &amp; Analysis</h3>
+            <div class="tags">
+              <span class="tag">Financial Modeling</span><span class="tag">Forecasting</span>
+              <span class="tag">Budgeting</span><span class="tag">Investment Research</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Technical Tools</h3>
+            <div class="tags">
+              <span class="tag">Excel</span><span class="tag">Pivot Tables</span>
+              <span class="tag">Charts</span><span class="tag">Regressions</span>
+              <span class="tag">Power BI</span><span class="tag">Tableau</span>
+              <span class="tag">Python</span><span class="tag">R Studio</span>
+              <span class="tag">PowerPoint</span><span class="tag">Access</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head">
+          <p class="section-kicker">05 / My projects</p>
+          <h2>Selected work.</h2>
+        </div>
+        <div class="project-grid">
+          <a class="project-card" href="projects/project-1.html">
+            <div><span>Project 01</span><strong>My first project</strong></div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-card" href="projects/project-2.html">
+            <div><span>Project 02</span><strong>My second project</strong></div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <p class="section-kicker">06 / Contact</p>
+          <h2>Let’s connect.</h2>
+        </div>
+        <div class="contact">
+          <div><h3 style="margin:0;font:500 1.65rem var(--serif)">Amber Jourdan</h3><p>Connect with me on LinkedIn.</p></div>
+          <a class="text-link" href="https://www.linkedin.com/in/amber-jourdan/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 Amber Jourdan</footer>
+  </div>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
