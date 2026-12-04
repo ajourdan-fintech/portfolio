@@ -17,3 +17,5 @@ Clustering can help identify groups of wines with similar characteristics, makin
 
 ## Tools
 Python, pandas, matplotlib, seaborn, scikit-learn (KMeans, StandardScaler)
+
+👉 [See my full notebook] https://github.com/ajourdan-fintech/portfolio/blob/main/projects/Project%205%20(4).ipynb
